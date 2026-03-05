@@ -2,6 +2,12 @@ import turtle
 import random
 import time
 
+# Ask the user how fast they want the snake (1 = slow, 10 = fast)
+user_input = int(input("Enter snake speed (1 slow - 10 fast): "))
+# Convert to delay (smaller number = faster snake)
+speed = 0.2 - (user_input * 0.015)
+if speed < 0.03:
+    speed = 0.03
 
 # Create variables to store score, high score, and snake body list
 score = 0
@@ -9,12 +15,12 @@ high_score = 0
 snake_body = []
 
 
-# Set up the screen (title, color, size, turn off auto updates)
+# Set up the screen (title, color, size)
 screen = turtle.Screen()
 screen.bgcolor("light green")
 screen.setup(width=600, height=600)
 screen.tracer(0)
-
+screen.addshape("apple.gif")
 
 # Create the snake head at the center with direction set to stop
 head = turtle.Turtle("square")
@@ -25,8 +31,7 @@ head.direction = "stop"
 
 
 # Create the apple and place it on the board
-apple = turtle.Turtle("circle")
-apple.color("red")
+apple = turtle.Turtle("apple.gif")
 apple.penup()
 apple.goto(0, 100)
 
@@ -184,5 +189,4 @@ while True:
             reset_game()
 
     # Pause slightly to control speed
-    time.sleep(0.1)
-    
+    time.sleep(speed)
